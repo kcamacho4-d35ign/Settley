@@ -627,7 +627,9 @@ body[data-view="checkout"] .hdr{box-shadow:0 1px 0 var(--line)}
 .choice:nth-of-type(n) .ch h2::after,.kit .kc h4::after,.qi-card h2::after{content:"";display:block;width:56px;height:8px;border-radius:9px;background:#B4482D;margin-top:10px}
 .choice:nth-of-type(n) .ch p{color:#3D5447!important}
 .choice:nth-of-type(n) .cv{min-height:0!important;height:auto!important;margin:18px 0 20px!important;display:block!important}
-.choice:nth-of-type(n) .steps{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;gap:6px!important;margin:0!important}
+.choice:nth-of-type(n) .steps{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;gap:6px!important;margin:0!important;width:auto!important;max-width:none!important;justify-content:flex-start!important;align-items:flex-start!important;align-self:flex-start!important}
+.choice:nth-of-type(n) .cv{display:flex!important;justify-content:flex-start!important;align-items:flex-start!important;padding-left:32px!important;padding-right:32px!important}
+@media (max-width:860px){.choice:nth-of-type(n) .cv{padding-left:22px!important;padding-right:22px!important}}
 .choice:nth-of-type(n) .steps span,.qi-card .qi-steps li{transform:none!important;background:#BFD5DF!important;color:#1E3A2C!important;border-radius:99px!important;box-shadow:none!important;border:0!important;display:inline-flex!important;align-items:center!important;gap:8px!important;padding:5px 14px 5px 5px!important}
 .choice:nth-of-type(n) .steps b,.qi-card .qi-steps li b{width:26px!important;height:26px!important;min-width:26px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;border-radius:50%!important;background:#1E3A2C!important;color:#FAF5EC!important;font-size:12px!important;margin:0!important}
 .choice:nth-of-type(n) .quad>div{background:#EFE6D6!important;box-shadow:none!important;border:0!important}
@@ -675,6 +677,9 @@ body[data-view="checkout"] .hdr{box-shadow:0 1px 0 var(--line)}
 .bubble::before,.bubble::after{background:#FAF5EC!important;border-color:#FAF5EC!important}
 .qprog i.on{background:#B4482D!important}
 .drawer .btn{background:#B4482D!important;color:#FFFFFF!important;border-radius:99px!important}
+/* Landing page cards: keep the frosted glass, tinted warm cream */
+body[data-view="home"] :is(.choice,.kit){background:linear-gradient(160deg,rgba(250,245,236,.78),rgba(250,245,236,.5) 45%,rgba(239,230,214,.6))!important;backdrop-filter:blur(20px) saturate(1.25) brightness(1.06)!important;-webkit-backdrop-filter:blur(20px) saturate(1.25) brightness(1.06)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 1px rgba(255,255,255,.5),inset 0 -18px 40px -24px rgba(255,255,255,.6),0 24px 60px -26px rgba(30,58,44,.35)!important}
+body[data-view="home"] .choice:nth-of-type(n) .quad>div{background:rgba(239,230,214,.6)!important}
 </style>
 <script type="importmap">
 {"imports":{
