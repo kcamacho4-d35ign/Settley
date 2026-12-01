@@ -123,6 +123,28 @@ footer{max-width:1180px;margin:90px auto 0;padding:36px 28px 50px;display:flex;j
 .tile.in .tadd{background:#fff;color:var(--green)}
 @media (hover:none){.tile .tadd{opacity:1;transform:none}}
 
+
+/* ---- playful shop cards (Red / Cobalt / Mustard / Oak) ---- */
+#shopGrid.mas{column-count:initial;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+#shopGrid .tile{margin:0;background:#fff;border-radius:26px;padding:10px 10px 14px;box-shadow:0 1px 0 rgba(120,80,40,.06),0 14px 30px -22px rgba(120,80,40,.35);transition:transform .35s cubic-bezier(.2,.9,.3,1.4),box-shadow .3s}
+#shopGrid .tile:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 24px 40px -24px rgba(120,80,40,.45)}
+#shopGrid .tile:nth-child(even):hover{transform:translateY(-6px) rotate(.6deg)}
+#shopGrid .tile .ti{aspect-ratio:1!important;border-radius:20px;background:var(--pc,#F1E9DC)}
+#shopGrid .tile .ti img{inset:9%;width:82%;height:82%;filter:drop-shadow(0 14px 14px rgba(60,30,10,.18))}
+#shopGrid .tile:hover .ti img{transform:scale(1.08) rotate(-3deg)}
+#shopGrid .tile[data-c="0"] .ti{--pc:#2E4F9E}#shopGrid .tile[data-c="1"] .ti{--pc:#E3E8F0}#shopGrid .tile[data-c="2"] .ti{--pc:#93A184}#shopGrid .tile[data-c="3"] .ti{--pc:#C5CEDB}
+#shopGrid .tile[data-c="4"] .ti{--pc:#C23B2F}#shopGrid .tile[data-c="5"] .ti{--pc:#EDF0F4}#shopGrid .tile[data-c="6"] .ti{--pc:#DDAE3A}#shopGrid .tile[data-c="7"] .ti{--pc:#C9D2C8}
+#shopGrid .tile .tm{padding:12px 6px 0;align-items:flex-start}
+#shopGrid .tile .tm b{font-weight:600;font-size:17px;letter-spacing:-.02em}
+#shopGrid .tile .tm span{font-weight:600;color:#C23B2F;font-size:17px}
+#shopGrid .tile .tm small{font-size:13px}
+#shopGrid .tile .heart{position:absolute;right:20px;top:20px;width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;z-index:2;box-shadow:0 4px 12px -4px rgba(0,0,0,.25);transition:transform .25s cubic-bezier(.2,.9,.3,1.6)}
+#shopGrid .tile .heart svg{width:17px;height:17px;fill:none;stroke:#C23B2F;stroke-width:2.2}
+#shopGrid .tile .heart.on svg{fill:#C23B2F}
+#shopGrid .tile .heart:active{transform:scale(.85)}
+#shopGrid .tile .badge{position:absolute;left:20px;top:20px;z-index:2;height:24px;padding:0 10px;border-radius:999px;background:#fff;color:#111316;font-size:12px;font-weight:600;display:flex;align-items:center}
+#shopGrid .tile .tadd{z-index:2;top:auto;bottom:12px;right:12px}
+@media (max-width:760px){#shopGrid.mas{grid-template-columns:repeat(2,1fr);gap:10px}#shopGrid .tile{padding:7px 7px 11px;border-radius:20px}#shopGrid .tile .ti{border-radius:15px}#shopGrid .tile .tm b,#shopGrid .tile .tm span{font-size:15px}#shopGrid .tile .heart{right:14px;top:14px;width:30px;height:30px}#shopGrid .tile .badge{left:14px;top:14px}#shopGrid .tile .tadd{bottom:8px;right:8px;height:34px;font-size:13px;padding:0 14px}}
 /* shop */
 .shophd{max-width:1440px;margin:0 auto;padding:56px 28px 0;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
 .shophd h1{font-size:clamp(48px,6vw,84px);font-weight:500;letter-spacing:-.06em;line-height:.95}
@@ -1345,7 +1367,8 @@ function renderHome(){$('quad').innerHTML=['sofa','floorlamp','armchair','plant'
   KITS.forEach(k=>queueThumb('kit:'+k.id,true));['plant','armchair','floorlamp','sofa'].forEach(k=>queueThumb(k,true));}
 function renderShop(){const rooms=['all','bedroom','living','kitchen','bathroom'];const list=KEYS.filter(k=>S.filter==='all'||I[k].room===S.filter).sort((a,b)=>PRI.indexOf(a)-PRI.indexOf(b));
   $('filters').innerHTML=rooms.map(r=>`<button data-f="${r}" class="${S.filter===r?'on':''}">${r==='all'?'All':ROOMNAME[r].replace(' room','')}<small>${r==='all'?KEYS.length:KEYS.filter(k=>I[k].room===r).length}</small></button>`).join('');
-  $('shopGrid').innerHTML=list.map(k=>tileHTML(k,true)).join('');$('shopSub').textContent=`${KEYS.length} pieces, rendered to scale. Add anything — it shows up in your room.`;[...list].reverse().forEach(k=>queueThumb(k,true));}
+  const FAV=window.__fav||(window.__fav=new Set());const HOT=new Set(PRI.slice(0,6));
+  $('shopGrid').innerHTML=list.map((k,i)=>tileHTML(k,true).replace('<div class="tile ',`<div data-c="${i%8}" class="tile `).replace('<div class="ti ',`<span class="heart ${FAV.has(k)?'on':''}" data-fav="${k}" role="button" aria-label="Save"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>${HOT.has(k)?'<span class="badge">Popular</span>':''}<div class="ti `).replace(/<\/div><button class="tadd">([^<]*)<\/button>/,'<button class="tadd">$1</button></div>')).join('');$('shopSub').textContent=`${KEYS.length} pieces, rendered to scale. Add anything — it shows up in your room.`;[...list].reverse().forEach(k=>queueThumb(k,true));}
 function refreshTiles(){document.querySelectorAll('.tile').forEach(t=>{const on=S.added.has(t.dataset.k);t.classList.toggle('in',on);t.querySelector('.tadd').textContent=on?'Added ✓':'+ Add';});}
 
 /* ================= ROOM UI ================= */
@@ -1593,6 +1616,7 @@ $('scrim').addEventListener('click',()=>openCart(false));
 $('trayTog').addEventListener('click',()=>{$('tray').classList.toggle('hide');setTimeout(()=>frame(false),460);});
 addEventListener('keydown',e=>{if(e.key==='Escape'){openCart(false);hidePop();}
   if(VIEW==='quiz'&&!QBUSY){const i='abc'.indexOf(e.key.toLowerCase());if(i>=0&&QZ[QI].o[i])answer(QZ[QI].o[i][0]);}});
+document.addEventListener('click',e=>{const h=e.target.closest('.heart[data-fav]');if(!h)return;e.stopPropagation();e.preventDefault();const F=window.__fav||(window.__fav=new Set());const k=h.dataset.fav;F.has(k)?F.delete(k):F.add(k);h.classList.toggle('on',F.has(k));},true);
 addEventListener('resize',()=>{if(VIEW==='room'||VIEW==='quiz'||VIEW==='home')frame(false);placePop();});
 new ResizeObserver(()=>{if(VIEW==='room')frame(false);}).observe($('tray'));
 new ResizeObserver(()=>{if(VIEW==='quiz')frame(false);}).observe($('qpanel'));
